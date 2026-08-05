@@ -1,0 +1,17 @@
+services:
+  postgres-db:
+    image: postgres:16
+    container_name: postgres-db-task
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:-task_db}
+      POSTGRES_USER: ${DB_USERNAME:-task_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-task_password}
+    ports:
+      - 5480:5432
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+
+volumes:
+  postgres_data:
